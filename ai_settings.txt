@@ -5,7 +5,7 @@
   "providers": {
     "gemini": {
       "label": "Gemini",
-      "model": "gemini-3-flash-preview",
+      "model": "gemini-3.7-flash",
       "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
       "apiKeyGlobal": "GEMINI",
       "apiKeyHelpUrl": "https://aistudio.google.com/app/apikey",
@@ -16,7 +16,7 @@
     },
     "openai": {
       "label": "OpenAI",
-      "model": "gpt-5.6-luna",
+      "model": "gpt-5.6-terra",
       "endpoint": "https://api.openai.com/v1/responses",
       "apiKeyGlobal": "OPENAI_API_KEY",
       "apiKeyHelpUrl": "https://platform.openai.com/api-keys",
