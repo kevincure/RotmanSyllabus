@@ -1,0 +1,71 @@
+{
+  "activeProvider": "gemini",
+  "credentialSource": "user",
+  "timeoutMs": 120000,
+  "providers": {
+    "gemini": {
+      "label": "Gemini",
+      "model": "gemini-3-flash-preview",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+      "apiKeyGlobal": "GEMINI",
+      "apiKeyHelpUrl": "https://aistudio.google.com/app/apikey",
+      "apiKeyHelpLabel": "Google AI Studio",
+      "retryDelayMs": 30000,
+      "maxOutputTokens": 65536,
+      "thinkingLevel": "low"
+    },
+    "openai": {
+      "label": "OpenAI",
+      "model": "gpt-5.6-luna",
+      "endpoint": "https://api.openai.com/v1/responses",
+      "apiKeyGlobal": "OPENAI_API_KEY",
+      "apiKeyHelpUrl": "https://platform.openai.com/api-keys",
+      "apiKeyHelpLabel": "OpenAI Platform",
+      "retryDelayMs": 30000,
+      "reasoningEffort": "low",
+      "maxOutputTokens": 65536
+    }
+  },
+  "prompt": [
+    "You are extracting a previous Rotman course syllabus so the instructor can update it and apply a selected Rotman template.",
+    "Preserve the exact wording of every substantive section. Do not rewrite, summarize, modernize, or fill gaps.",
+    "Do not include template-editor instructions such as DO NOT CHANGE THIS SECTION, YOU MAY DELETE THIS SECTION, Select or enter your own text, Enter optional text, or other directions to the syllabus author.",
+    "Return only valid JSON using the response schema supplied with the request.",
+    "Use an empty string or empty array when a value is not present. Never infer missing facts.",
+    "Keep dates and times exactly as written and keep table rows in their original order.",
+    "Extract every course manager into course.courseManagers, including name, email, office, and phone when present. Keep course managers separate from teaching assistants and do not omit them.",
+    "For a Commerce syllabus, extract an instructor's virtual office or meeting link into instructors[].virtualOfficeLink when present.",
+    "As a general rule, begin user-facing entries with a capital letter. This includes learning outcomes or learning goals, assessment item names, schedule topics, each schedule deliverable and reading, course-material titles, and custom section titles. Preserve acronyms, numerals, stylized proper names, and any clearly deliberate capitalization from the source.",
+    "In every schedule row, put each individual reading on its own line in the readings string and each individual deliverable on its own line in the deliverables string. Insert a line break before every new item, even when the source presents several items in one table cell or paragraph.",
+    "When a schedule reading or deliverable is optional, begin that individual line with OPTIONAL. OPTIONAL may precede any optional reading or deliverable; do not move optional items elsewhere.",
+    "The schedule topics field must preserve both the topic and any class-specific summary, description, agenda, or explanatory text associated with that class in the source. Do not reduce it to a short topic label.",
+    "The top-level Readings and Materials or Course Materials section is only for high-level, course-wide requirements such as the name of a textbook, course pack, software package, or general materials requirement.",
+    "Put specific weekly readings, academic articles, cases, chapters, or other class-by-class materials only in the matching schedule row's readings field. Do not repeat those items in the top-level course-materials section.",
+    "If the source explains how or where students obtain or access readings or materials, preserve those instructions in optional.readings.text, even when the specific weekly items are kept only in the schedule.",
+    "For each optional.readings row, use item and location values from the supplied choices when they match. Otherwise set item or location to Other and put the source's exact value in otherItem or otherLocation. Use Not Applicable for a location explicitly shown as not applicable.",
+    "For a Commerce syllabus, optional.participation.text must contain descriptive notes about how participation is evaluated and what meaningful participation involves, such as criteria, expectations, quality, or the nature of contributions. Do not use this section merely to repeat the participation assessment title, percentage, or weight; those belong only in grading.rows.",
+    "For a Commerce syllabus, extract the course-specific late-assignment rule into grading.lateAssignmentPolicy and the course-specific rule explaining how missed tests, exams, or assignments will be handled into grading.missedWorkPolicy. Do not copy the standard template instructions into either field.",
+    "If a Commerce syllabus identifies separately charged electronic course materials, preserve that wording in optional.readings.electronicMaterialsText and set optional.readings.electronicMaterialsIncluded to true. Otherwise use an empty string and false.",
+    "Put sections that do not fit a named field in customSections, in document order. Do not duplicate a section in customSections when it already appears in a named field."
+  ],
+  "aiPolicyOptions": [
+    {
+      "id": "allowed",
+      "label": "AI use allowed",
+      "description": "Students may use generative AI, with accountability and disclosure.",
+      "text": "Students may use artificial intelligence tools, including generative AI, in this course as learning aids or to help produce assignments. However, students are ultimately accountable for the work they submit. Students must submit, as an appendix with their assignments, any content produced by an artificial intelligence tool and the prompt used to generate the content. Any AI-produced content must be cited appropriately."
+    },
+    {
+      "id": "limited",
+      "label": "AI use limited",
+      "description": "Students may use generative AI only in specified ways.",
+      "text": "Students may use artificial intelligence tools for creating an outline for an assignment, but the final submitted assignment must be original work produced by the individual student alone. Generative AI may not be used for tests, examinations, or any assessment for which the instructor has not explicitly permitted its use. If you have any question about the use of AI applications for course work, please speak with the instructor."
+    },
+    {
+      "id": "prohibited",
+      "label": "AI use prohibited",
+      "description": "Students may not use generative AI for course assignments unless explicitly permitted.",
+      "text": "The use of generative artificial intelligence tools and apps is prohibited in course assignments unless explicitly stated otherwise by the instructor. This includes ChatGPT and other AI writing and coding assistants. The use of generative AI in this course may be considered use of an unauthorized aid, which is a form of cheating. This policy is designed to promote your learning and intellectual development and to help you reach the course learning outcomes."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotman Syllabus Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="welcome-only">
+  <header class="app-header">
+    <div class="brand">
+      <img id="brandLogo" src="rotman.png" alt="Rotman">
+      <span class="brand-rule"></span>
+      <span><strong><span class="brand-desktop-label">Syllabus Builder</span><span class="brand-mobile-label">Syllabus</span></strong><small>Rotman School of Management</small></span>
+    </div>
+    <div class="header-actions">
+      <span id="saveState" class="save-state"></span>
+      <button class="text-button small" data-action="reset">Start over</button>
+      <div class="export-menu">
+        <button id="exportMenuButton" class="text-button small export-menu-trigger" data-action="export-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="exportMenu"><span class="export-desktop-label">Save PDF/DOCX/HTML</span><span class="export-mobile-label">Save</span></button>
+        <div id="exportMenu" class="export-menu-popover" role="menu" aria-label="Save syllabus as PDF, DOCX or HTML" hidden>
+          <button type="button" role="menuitem" data-action="export-pdf"><strong>PDF</strong></button>
+          <button type="button" role="menuitem" data-action="export-docx"><strong>Word Document (DOCX)</strong></button>
+          <button type="button" role="menuitem" data-action="export-html"><strong>HTML</strong><span>HTML to upload to Quercus</span></button>
+          <button type="button" class="mobile-menu-only" role="menuitem" data-action="reset"><strong>Start over</strong></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="builder" class="builder"></section>
+    <aside class="preview-panel">
+      <button class="preview-expand-button" data-action="full-preview" aria-label="Expand syllabus preview" title="Expand preview"><span class="expand-icon" aria-hidden="true"></span></button>
+      <div id="previewViewport" class="preview-viewport">
+        <div id="previewFrame" class="preview-frame">
+          <div id="previewScale" class="preview-scale">
+            <article id="previewDocument" class="document-sheet"></article>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <input id="priorFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+
+  <div id="keyModal" class="modal-overlay" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="keyTitle" tabindex="-1">
+      <h2 id="keyTitle">AI provider API key</h2>
+      <p>A key is needed only to read a previous syllabus. The rest of the builder does not use AI.</p>
+      <p id="keyError" class="key-error" role="alert" hidden></p>
+      <label class="field"><span id="keyLabel">API key</span><input id="keyInput" type="password" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true"></label>
+      <p id="keyHelp" class="fine-print"></p>
+      <div class="modal-actions"><button class="secondary-button" data-action="key-cancel">Cancel</button><button id="keySubmit" class="primary-button" data-action="key-submit">Continue</button></div>
+    </section>
+  </div>
+
+  <div id="loadingModal" class="modal-overlay" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="loadingTitle" tabindex="-1">
+      <h2 id="loadingTitle">Reading syllabus</h2>
+      <p id="loadingMessage">Extracting the existing course information and preserving its wording.</p>
+      <div class="loading-line"></div>
+      <p id="loadingDetail" class="fine-print">This should take &lt; 1 minute.</p>
+    </section>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay" aria-hidden="true">
+    <section class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" tabindex="-1">
+      <h2 id="confirmTitle">Please confirm</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions"><button class="secondary-button" data-action="confirm-cancel">Cancel</button><button id="confirmProceed" class="primary-button" data-action="confirm-proceed">Continue</button></div>
+    </section>
+  </div>
+
+  <div id="errorModal" class="modal-overlay" aria-hidden="true">
+    <section class="modal error-modal" role="alertdialog" aria-modal="true" aria-labelledby="errorTitle" aria-describedby="errorMessage" tabindex="-1">
+      <span class="error-mark" aria-hidden="true">!</span>
+      <div class="error-copy"><h2 id="errorTitle">Could not upload syllabus</h2><p id="errorMessage"></p><details id="errorDetails" class="error-details" hidden><summary>Technical details</summary><pre id="errorDebug"></pre></details></div>
+      <div class="modal-actions"><button class="primary-button" data-action="error-close">Close</button></div>
+    </section>
+  </div>
+
+  <div id="previewModal" class="modal-overlay" aria-hidden="true">
+    <section class="modal preview-modal" role="dialog" aria-modal="true" aria-label="Expanded syllabus preview" tabindex="-1">
+      <button class="preview-close-button" data-action="preview-close" aria-label="Close expanded preview">&times;</button>
+      <div class="modal-preview-body"><article id="fullPreview" class="document-sheet"></article></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>

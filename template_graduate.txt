@@ -1,0 +1,166 @@
+{
+  "id": "graduate",
+  "label": "Rotman Graduate",
+  "layout": "graduate",
+  "metadata": {
+    "schemaVersion": 1,
+    "templateVersion": "2026-27",
+    "effectiveAcademicYear": "2026-27",
+    "lastUpdated": "2026-08-11",
+    "owner": "Rotman School of Management"
+  },
+  "documentLabels": {
+    "courseTitleFallback": "Course Syllabus",
+    "description": "Course Description",
+    "outcomes": "Course Learning Outcomes",
+    "grading": "Grading and Assessment",
+    "schedule": "Course Schedule"
+  },
+  "optionalOrder": [
+    "gradingLanguage",
+    "deliverables",
+    "participation",
+    "readings",
+    "recordings",
+    "accommodations",
+    "equity",
+    "sustainability",
+    "integrity",
+    "ai",
+    "plagiarism",
+    "standard"
+  ],
+  "beforeScheduleSections": ["deliverables", "participation", "readings"],
+  "recordingOptions": {
+    "rotman": [
+      "All classes are recorded by Rotman and posted to course page",
+      "All classes are recorded by Rotman and posted during the last week of the course",
+      "No classes will be recorded by Rotman",
+      "Classes may be recorded by Rotman and shared only by approval of instructor - a link to request recordings will be provided"
+    ],
+    "student": [
+      "You may not record class meetings with your own device(s). This prohibition includes taking pictures of slides and the whiteboard.",
+      "You may not record class meetings with your own device(s). However, it is permissible for you to take pictures of slides/whiteboard.",
+      "You may record class meetings with your own device(s) without distracting others."
+    ],
+    "rotmanTail": "If Rotman recordings are provided, they are only for the exclusive use of enrolled students, for personal learning, and not to be shared in any way.",
+    "studentTail": "If personal recordings by student and/or pictures are permitted by the instructor, the student agrees to only use the recordings and/or pictures for personal learning and not share it in any way and will do so without distracting others."
+  },
+  "sections": {
+    "gradingLanguage": {
+      "title": "Grading Description",
+      "description": "A short grading standards description",
+      "kind": "gradingLanguage",
+      "defaultIncluded": true,
+      "canExclude": true,
+      "trackTemplateEdits": true,
+      "defaultText": "The final course grade reflects your level of demonstrated achievement of the Course Learning Outcomes listed above. Assessments of individual deliverables provide feedback on your progress towards the course grade. Your final grade will be determined using the component marks you receive on the course deliverables and the relative weights given below. Interim assessments are graded using numerical raw scores and are intended to give you feedback on your performance relative to others, helping you adjust your approach as needed."
+    },
+    "deliverables": {
+      "title": "Deliverables Description",
+      "description": "A short bridge to detailed assignment instructions.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": true,
+      "defaultText": "Further details may be listed on Quercus."
+    },
+    "participation": {
+      "title": "Class Participation",
+      "description": "Include only when participation is assessed.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": true,
+      "defaultText": "Students' performance on this course component will be assessed based on the following criteria:"
+    },
+    "readings": {
+      "title": "Readings and Materials",
+      "description": "List required or recommended course materials.",
+      "kind": "readings",
+      "defaultIncluded": false,
+      "canExclude": true,
+      "defaultText": "Students are expected to have read assigned material before class unless stated otherwise. Additional materials may be posted on Quercus."
+    },
+    "recordings": {
+      "title": "Class Recordings",
+      "description": "",
+      "kind": "recordings",
+      "defaultIncluded": true,
+      "canExclude": false,
+      "trackTemplateEdits": true,
+      "defaultText": "Regardless of the statements on recordings below, the instructor may at any time decide to suspend class recording for any reason, including privacy concerns, intellectual property issues, lack of attendance, or pedagogical preference.\n\nThis course, including your participation, may be recorded on video and may be available to students in the course for viewing remotely and after each session. Students should note that if recordings are to be permitted, their voice/image may be recorded by others during the class. Please speak to the instructor if this is a concern for you.\n\nCourse videos and materials belong to your instructor, the University, and/or other sources depending on the specific facts of each situation and are protected by copyright. Do not download, copy, or share any course or student materials or videos without the explicit permission of the instructor.\n\nFor questions about recording and use of videos in which you appear please contact your instructor."
+    },
+    "accommodations": {
+      "title": "Academic Accommodations",
+      "description": "Current template language, included as written unless edited.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": false,
+      "trackTemplateEdits": true,
+      "defaultText": "Accommodation requests for missed or rescheduled coursework (e.g., assignments, tests), must be submitted through your Assistant/Associate Director via the Student Success Portal.\n\nOnce approved, your Assistant/Associate Director will coordinate with your instructor to implement any necessary adjustments (e.g., extensions, alternate formats, or grade reweighting). You will be informed of the outcome."
+    },
+    "equity": {
+      "title": "Equity and Diversity",
+      "description": "Current template language, included as written unless edited.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": false,
+      "trackTemplateEdits": true,
+      "defaultText": "The University of Toronto is committed to equity, human rights, and respect for diversity. All members of the learning environment in this course should strive to create an atmosphere of mutual respect where all members of our community can express themselves, engage with each other, and respect one another's differences. U of T does not condone discrimination or harassment against any persons or communities."
+    },
+    "sustainability": {
+      "title": "Sustainability",
+      "description": "Used for MBA, EMBA and GEMBA courses; other courses may omit it.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": true,
+      "defaultText": "As part of Rotman's desire to monitor sustainability (ESG) content in our curriculum, for this course:\nHours dedicated to sustainability: _____\n% of sustainability coverage as: environmental ______; social _____ ; governance______. (Total = 100%)."
+    },
+    "integrity": {
+      "title": "Academic Integrity",
+      "description": "Current template language, included as written unless edited.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": false,
+      "trackTemplateEdits": true,
+      "defaultText": "Academic integrity is essential to the pursuit of learning and scholarship in a university, and to ensuring that a degree from the University of Toronto is a strong signal of each student's individual academic achievement. As a result, the University treats cases of cheating and plagiarism very seriously. The University of Toronto's Code of Behaviour on Academic Matters outlines the behaviours that constitute academic dishonesty and the processes for addressing academic offences. Each Quercus Home page menu (right-hand side) also contains a link to AI.\n\nAll suspected cases of academic dishonesty will be investigated following procedures outlined in the Code of Behaviour on Academic Matters. If you have questions or concerns about what constitutes appropriate academic behaviour or appropriate research and citation methods, please reach out to me. Note that you are expected to seek out additional information on academic integrity from me or from other institutional resources (for example, the University of Toronto website on Academic Integrity)."
+    },
+    "ai": {
+      "title": "AI Policy",
+      "description": "Choose a starting policy or enter course-specific rules.",
+      "kind": "text",
+      "defaultIncluded": false,
+      "canExclude": true,
+      "defaultText": ""
+    },
+    "plagiarism": {
+      "title": "Plagiarism Detection Tool",
+      "description": "Default template wording included when the tool is used.",
+      "kind": "text",
+      "defaultIncluded": true,
+      "canExclude": true,
+      "trackTemplateEdits": true,
+      "defaultText": "Normally, students will be required to submit their course essays to the University's plagiarism detection tool for a review of textual similarity and detection of possible plagiarism. In doing so, students will allow their essays to be included as source documents in the tool's reference database, where they will be used solely for the purpose of detecting plagiarism. The terms that apply to the University's use of this tool are described on the Centre for Teaching Support & Innovation web site (https://uoft.me/pdt-faq)."
+    },
+    "standard": {
+      "title": "Standard Policies",
+      "description": "Program-managed links included in every syllabus.",
+      "kind": "standard",
+      "defaultIncluded": true,
+      "canExclude": false,
+      "defaultText": "The following are policies students should assume are in force with all Rotman courses. Full details for each of these policies can be found on the Registrar's Office website:"
+    }
+  },
+  "standardPolicyLinks": [
+    {"label": "Academic Integrity", "url": "https://www.rotman.utoronto.ca/registrar/policies/student-conduct/#academic-integrity"},
+    {"label": "Code of Behaviour on Academic Matters", "url": "http://www.governingcouncil.utoronto.ca/policies/behaveac.htm"},
+    {"label": "Group Work and Behaviour", "url": "https://www.rotman.utoronto.ca/registrar/policies/student-conduct/#group-work-and-behaviour"},
+    {"label": "Accessibility Services", "url": "https://studentlife.utoronto.ca/department/accessibility-services/"},
+    {"label": "Academic Accommodations", "url": "https://www.rotman.utoronto.ca/registrar/policies/academic-accommodations/"},
+    {"label": "Class Attendance", "url": "https://www.rotman.utoronto.ca/registrar/policies/attendance/"},
+    {"label": "Use of Technology", "url": "https://www.rotman.utoronto.ca/registrar/policies/technology/"},
+    {"label": "Assignment Cover Sheet", "url": "https://apps.rotman.utoronto.ca/DashboardTools/StudentTools/"},
+    {"label": "Scent-Free Environment", "url": "https://rotman.utoronto.ca/registrar/policies/scent-free-environment/"},
+    {"label": "Grading Policies", "url": "https://rotman.utoronto.ca/registrar/policies/grading-policies--transcripts/"},
+    {"label": "Course Drop Deadline Policy", "url": "https://rotman.utoronto.ca/registrar/policies/dropping-courses-and-late-withdrawal/", "suffix": " - for MBA elective dates, please check relevant ", "suffixLinkLabel": "course schedules", "suffixLinkUrl": "https://rotman.utoronto.ca/registrar/programs/mba-programs/mba-electives/current-elective-offerings/"}
+  ]
+}
